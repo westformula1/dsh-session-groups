@@ -8,10 +8,7 @@
 
 已完成：npm 包名 `dsh-session-groups`、公开 GitHub 仓库（`westformula1/dsh-session-groups`）、`package.json` 的 `author`/`repository`/`homepage`/`bugs`、`npm pack` 内容校验。当前版本 **0.3.0**，已推送 `main` 与 `v0.3.0` 标签，**并已发布到 npm**（`latest = 0.3.0`，2026-11-28T15:13:08Z，tarball shasum `71896ab…`）。
 
-仍缺两项：
-
-1. 市场截图（1–6 张真实使用截图，用演示数据或遮盖工作区/会话标题；`docs/screenshots/` 已被 `.gitignore` 排除，公开截图可放 `docs/market/`）；
-2. 提交市场收录申请（需要 GitHub 账号；本机没有 `gh` CLI，用浏览器打开模板）。
+**收录状态**：市场已收录 `dsh-session-groups`（0.2.2，2026-11-15 静态审查通过，分类“界面”，♥ 4），详情页 <https://dshopen.org/zh/plugins/dsh-session-groups/>。0.3.0 发布后由索引自动重建（约 6 小时一次）从 npm 更新，**无需重新提交收录申请**。README 的界面图使用 `docs/market/` 下 4 张“示意图（演示数据）”；市场详情页当前不含截图区，因此截图不作为收录材料。
 
 > **发布令牌（2026-11 起的变化）**：npm 已撤销旧式“经典令牌”，`npm login` 得到的会话令牌也不能再发布，会返回
 > `403 Two-factor authentication or granular access token with bypass 2fa enabled is required to publish packages`。
@@ -33,7 +30,7 @@
 - [x] `author`、`repository`、`homepage`、`bugs`（已指向 `https://github.com/westformula1/dsh-session-groups`）
 - [x] `cordis.patch.yml` 的 `name`、`lib/client.js` 的模块 `id` 已改为 `dsh-session-groups`
 - [x] README 安装段已改成公开包名，删除本机路径/用户名
-- [ ] 准备 1–6 张真实使用截图（用演示数据，或遮盖工作区/会话标题与密钥）；本机 `docs/screenshots/` 已被 `.gitignore` 排除，公开截图可放 `docs/market/`
+- [x] 准备 1–6 张界面截图：已放 `docs/market/`（4 张，README 中标注“示意图·演示数据”）；本机 `docs/screenshots/` 含真实名称，已由 `.gitignore` 排除
 - [x] `assets/icon.svg` 可作为申请里的 Logo（维护者会转存到市场图标目录）
 - [x] `npm pack --dry-run` 已复查 0.3.0：9 个文件 / 打包 61.9 kB（含 `lib/client.js`、`lib/index.js`、`assets/icon.svg`、`cordis.patch.yml`）
 - [x] 已发布到 npm：`0.3.0`（2026-11-28，Granular Access Token；`dist-tags.latest = 0.3.0`）
