@@ -1,5 +1,7 @@
 # dsh-session-groups
 
+[![开放插件市场](https://img.shields.io/endpoint?url=https%3A%2F%2Fdshopen.org%2Fbadge%2Fdsh-session-groups.json)](https://dshopen.org/zh/plugins/dsh-session-groups/)
+
 在 DSH 桌面端（Web GUI）的左侧会话列表里，为**每个工作区内部**增加一层可嵌套的“会话分组”树。
 
 DSH 原生的层级是：
