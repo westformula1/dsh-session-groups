@@ -6,13 +6,19 @@
 
 ## 0. 当前状态
 
-已完成：npm 包名 `dsh-session-groups`、公开 GitHub 仓库（`westformula1/dsh-session-groups`）、`package.json` 的 `author`/`repository`/`homepage`/`bugs`、`npm pack` 内容校验。当前版本 **0.3.0**，已推送 `main` 与 `v0.3.0` 标签。
+已完成：npm 包名 `dsh-session-groups`、公开 GitHub 仓库（`westformula1/dsh-session-groups`）、`package.json` 的 `author`/`repository`/`homepage`/`bugs`、`npm pack` 内容校验。当前版本 **0.3.0**，已推送 `main` 与 `v0.3.0` 标签，**并已发布到 npm**（`latest = 0.3.0`，2026-11-28T15:13:08Z，tarball shasum `71896ab…`）。
 
-仍缺三项（都需要你的账号）：
+仍缺两项：
 
-1. 本机 npm 登录（`npm whoami` 目前 **E401 Unauthorized**，需要先 `npm login`）；
-2. 市场截图（1–6 张真实使用截图，用演示数据或遮盖工作区/会话标题；`docs/screenshots/` 已被 `.gitignore` 排除，公开截图可放 `docs/market/`）；
-3. 提交市场收录申请（需要 GitHub 账号；本机没有 `gh` CLI，用浏览器打开模板）。
+1. 市场截图（1–6 张真实使用截图，用演示数据或遮盖工作区/会话标题；`docs/screenshots/` 已被 `.gitignore` 排除，公开截图可放 `docs/market/`）；
+2. 提交市场收录申请（需要 GitHub 账号；本机没有 `gh` CLI，用浏览器打开模板）。
+
+> **发布令牌（2026-11 起的变化）**：npm 已撤销旧式“经典令牌”，`npm login` 得到的会话令牌也不能再发布，会返回
+> `403 Two-factor authentication or granular access token with bypass 2fa enabled is required to publish packages`。
+> 现在必须用 npm 网站生成的 **Granular Access Token**：
+> Access Tokens → Generate New Token → Granular → `Packages and scopes`: 本包 **Read and write**；`Organizations`: **No access**；
+> 生成后写入 `~/.npmrc`：`npm config set //registry.npmjs.org/:_authToken "<token>"`。
+> 账号如果没开 2FA（`npm profile get` 里 `tfa=false`），不需要验证器；页面上的 “Bypass 2FA” 勾选即可（若显示）。
 
 ### 为什么改名
 
@@ -29,7 +35,8 @@
 - [x] README 安装段已改成公开包名，删除本机路径/用户名
 - [ ] 准备 1–6 张真实使用截图（用演示数据，或遮盖工作区/会话标题与密钥）；本机 `docs/screenshots/` 已被 `.gitignore` 排除，公开截图可放 `docs/market/`
 - [x] `assets/icon.svg` 可作为申请里的 Logo（维护者会转存到市场图标目录）
-- [x] `npm pack --dry-run` 已复查 0.3.0：9 个文件 / 打包 61.0 kB（含 `lib/client.js` 184 kB、`lib/index.js`、`assets/icon.svg`、`cordis.patch.yml`）
+- [x] `npm pack --dry-run` 已复查 0.3.0：9 个文件 / 打包 61.9 kB（含 `lib/client.js`、`lib/index.js`、`assets/icon.svg`、`cordis.patch.yml`）
+- [x] 已发布到 npm：`0.3.0`（2026-11-28，Granular Access Token；`dist-tags.latest = 0.3.0`）
 
 > 注意：内部文件/目录名仍是 `dsh-session-tree`（`MARK`、CSS 类、localStorage 键、`$DSH_HOME/storages/dsh-session-tree/`），这是为兼容已有数据而有意保留的，市场审核时不必改名。
 
@@ -64,6 +71,7 @@ npm view dsh-session-groups version dist.tarball
 
 - 如果选 scoped 名称，`--access public` 必填，否则默认私有。
 - 每次更新先改 `version` 再发布；npm 不允许覆盖已发布版本。
+- **令牌**：必须用 Granular Access Token（见 §0 的说明）。发布成功后 registry 可能要 ~1 分钟才可见，`npm view dsh-session-groups@<版本>` 先 404 属正常。
 - 发布前最好在干净 profile 里装一次验证：
 
 ```powershell
